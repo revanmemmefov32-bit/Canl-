@@ -52,7 +52,6 @@
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const key = new URLSearchParams(location.search).get('key') || '';
 let player, ready = false, current = null, loaded = null;
 
 function fit() {
@@ -61,7 +60,7 @@ function fit() {
 }
 addEventListener('resize', fit); fit();
 
-const skip = id => fetch(`/next?id=${id}&key=${encodeURIComponent(key)}`, { method: 'POST' });
+const skip = id => fetch(`/next?id=${id}`, { method: 'POST' });
 
 function play() {
   if (!ready) return;
